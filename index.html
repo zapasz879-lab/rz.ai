@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RZ Ai</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.92), #06090f);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .tg-glass {
+      background: rgba(12, 18, 29, 0.86);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 65px -16px rgba(0, 0, 0, 0.72);
+    }
+    .tg-bubble-bot {
+      background: rgba(20, 30, 46, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tg-bubble-bot-deep {
+      background: linear-gradient(145deg, rgba(24, 24, 54, 0.92), rgba(17, 29, 48, 0.92));
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      box-shadow: 0 8px 24px -10px rgba(99, 102, 241, 0.22);
+    }
+    .tg-bubble-bot-grok {
+      background: linear-gradient(145deg, rgba(30, 27, 46, 0.94), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      box-shadow: 0 8px 24px -10px rgba(168, 85, 247, 0.22);
+    }
+    .tg-bubble-user {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mode-toggle-active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.28));
+      border-color: rgba(129, 140, 248, 0.65);
+      color: #e0e7ff;
+      box-shadow: 0 0 18px -4px rgba(129, 140, 248, 0.55);
+    }
+    .grok-toggle-active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.22));
+      border-color: rgba(192, 132, 252, 0.7);
+      color: #f3e8ff;
+      box-shadow: 0 0 18px -4px rgba(168, 85, 247, 0.55);
+    }
+    .studio-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #94a3b8;
+      transition: all 0.16s ease;
+    }
+    .studio-chip:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
+    }
+    .studio-chip-active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.24));
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #f0f9ff;
+      box-shadow: 0 0 12px -4px rgba(56, 189, 248, 0.55);
+    }
+    .tab-btn {
+      color: #64748b;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .tab-btn:hover {
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .tab-btn-active {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .tariff-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tariff-card:hover {
+      transform: translateY(-2px);
+    }
+    .tariff-card:active {
+      transform: scale(0.985);
+    }
+    .tariff-card-popular {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.22), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 12px 32px -12px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .tariff-card-popular:hover {
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 16px 38px -10px rgba(56, 189, 248, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .tariff-card-max {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(236, 72, 153, 0.12), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      box-shadow: 0 12px 28px -12px rgba(168, 85, 247, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .tariff-card-max:hover {
+      border-color: rgba(216, 180, 254, 0.78);
+      box-shadow: 0 16px 36px -10px rgba(168, 85, 247, 0.5);
+    }
+    .tariff-card-start {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .tariff-card-start:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 30px -12px rgba(56, 189, 248, 0.28);
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 9999px;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-msg {
+      animation: fadeInUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-ring {
+      transform-origin: center;
+      animation: slowSpin 16s linear infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .dot-1 { animation: pulseDot 1.2s ease-in-out infinite; }
+    .dot-2 { animation: pulseDot 1.2s ease-in-out 0.2s infinite; }
+    .dot-3 { animation: pulseDot 1.2s ease-in-out 0.4s infinite; }
+    .history-drawer {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-2 sm:p-4 md:p-6">
+  <!-- Main Telegram Mini App Shell -->
+  <div class="tg-glass w-full max-w-xl h-[94vh] sm:h-[88vh] rounded-[28px] flex flex-col overflow-hidden relative">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-slate-950/65 border-b border-white/[0.07] shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Animated Geometric RZ Ai Logo -->
+        <button
+          type="button"
+          id="logoHomeBtn"
+          class="relative w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 focus:outline-none"
+          title="RZ Ai"
+        >
+          <svg viewBox="0 0 56 56" class="w-10 h-10 drop-shadow-[0_0_12px_rgba(56,189,248,0.4)]">
+            <defs>
+              <linearGradient id="rzBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="50%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+              <linearGradient id="rzOrbit" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.15" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="28"
+              cy="28"
+              r="26"
+              fill="none"
+              stroke="url(#rzOrbit)"
+              stroke-width="1.2"
+              stroke-dasharray="12 8"
+              class="orbit-ring"
+            />
+            <rect x="6" y="6" width="44" height="44" rx="14" fill="url(#rzBg)" />
+            <rect
+              x="7"
+              y="7"
+              width="42"
+              height="42"
+              rx="13"
+              fill="none"
+              stroke="rgba(255,255,255,0.22)"
+              stroke-width="1"
+            />
+            <!-- R -->
+            <path
+              d="M16.5 35V21h6.2c2.5 0 4 1.3 4 3.5 0 1.8-.9 3-2.5 3.4l3 7.1h-3.1l-2.6-6.6h-2.3V35h-2.7zm2.7-8.9h3.2c1.1 0 1.7-.6 1.7-1.5s-.6-1.5-1.7-1.5h-3.2v3z"
+              fill="#ffffff"
+            />
+            <!-- Z -->
+            <path
+              d="M29.2 35v-2.1l6.4-9.5h-6.1V21h9.8v2.1l-6.4 9.5h6.6V35H29.2z"
+              fill="#ffffff"
+            />
+            <!-- Spark -->
+            <path
+              d="M40.5 13.5l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8.8-2.4z"
+              fill="#ffffff"
+            />
+          </svg>
+        </button>
+
+        <div class="min-w-0">
+          <h1 class="font-bold text-base text-white tracking-tight truncate">RZ Ai</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="headerSubtitle" class="truncate">Чат · Gemini</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- History Drawer Button (visible in Chat tab) -->
+        <button
+          id="historyOpenBtn"
+          type="button"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 text-xs font-medium transition"
+          title="История чатов"
+        >
+          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span class="hidden sm:inline">История</span>
+        </button>
+
+        <!-- Credits / Balance Pill -->
+        <button
+          id="balanceBtn"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800/85 hover:bg-slate-700/85 border border-sky-400/25 text-sky-100 text-xs sm:text-sm font-semibold transition shrink-0"
+          title="Профиль"
+        >
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky-400 shrink-0" fill="url(#boltGradTop)">
+            <defs>
+              <linearGradient id="boltGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#818cf8" />
+              </linearGradient>
+            </defs>
+            <path d="M13 2L4.5 13.2a.8.8 0 0 0 .64 1.28H11l-1 7.52 9.5-11.2a.8.8 0 0 0-.62-1.32H13V2z" />
+          </svg>
+          <span id="balanceCount">50</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide-over History Drawer Backdrop -->
+    <div
+      id="historyBackdrop"
+      class="hidden absolute inset-0 z-40 bg-slate-950/65 backdrop-blur-sm"
+    ></div>
+
+    <!-- Slide-over History Drawer (like Gemini) -->
+    <aside
+      id="historyDrawer"
+      class="history-drawer absolute top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-slate-950/95 border-r border-white/10 shadow-2xl flex flex-col -translate-x-full"
+    >
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-white/[0.08]">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <h2 class="text-sm font-bold text-white">История чатов</h2>
+        </div>
+        <button
+          id="historyCloseBtn"
+          type="button"
+          class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white transition"
+          title="Закрыть"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-3 border-b border-white/[0.06]">
+        <button
+          id="newChatBtn"
+          type="button"
+          class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-indigo-500/20 hover:from-sky-500/30 hover:to-indigo-500/30 border border-sky-400/35 text-sky-100 text-xs font-semibold transition"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Новый чат</span>
+        </button>
+      </div>
+
+      <div id="historyList" class="chat-scroll flex-1 overflow-y-auto p-3 space-y-2"></div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main
+      id="chatArea"
+      class="chat-scroll flex-1 overflow-y-auto px-3 sm:px-5 py-4 space-y-4"
+    ></main>
+
+    <!-- Image Attachment Preview Bar -->
+    <div
+      id="imagePreviewBar"
+      class="hidden px-4 py-2.5 bg-slate-950/85 border-t border-white/[0.07] flex items-center justify-between gap-3 shrink-0"
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          id="imagePreviewThumb"
+          src=""
+          alt="Предпросмотр"
+          class="w-10 h-10 rounded-xl object-cover border border-white/15 shrink-0"
+        />
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-sky-300 truncate">Фото прикреплено</p>
+          <p id="imagePreviewName" class="text-[11px] text-slate-400 truncate"></p>
+        </div>
+      </div>
+      <button
+        id="removeImageBtn"
+        type="button"
+        class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 transition"
+        title="Удалить фото"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Input Composer -->
+    <footer
+      id="composerBar"
+      class="px-3 sm:px-4 pt-2.5 pb-2.5 bg-slate-950/70 border-t border-white/[0.07] shrink-0"
+    >
+      <!-- Mode Controls Row -->
+      <div id="modeControlsRow" class="flex items-center justify-between gap-2 mb-2 px-0.5">
+        <!-- Toggle for Chat Deep Mode (Gemini) -->
+        <button
+          id="deepModeBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-slate-300 transition"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0-6 6c0 1.8.8 3.4 2 4.5V16a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.5c1.2-1.1 2-2.7 2-4.5a6 6 0 0 0-6-6z" />
+            <path d="M10 21h4" />
+            <path d="M12 7v4" />
+            <path d="M10 9h4" />
+          </svg>
+          <span>Глубокий режим</span>
+          <span
+            id="deepBadge"
+            class="ml-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-white/[0.07] text-[10px] font-semibold text-slate-400"
+          >
+            1.5
+            <svg viewBox="0 0 24 24" class="w-2.5 h-2.5" fill="currentColor">
+              <path d="M13 2L4.5 13.2a.8.8 0 0 0 .64 1.28H11l-1 7.52 9.5-11.2a.8.8 0 0 0-.62-1.32H13V2z" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Toggle for Art Thinking Mode (Gemini Pro) -->
+        <button
+          id="artThinkingBtn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-slate-300 transition"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+          </svg>
+          <span>Размышления · Gemini Pro</span>
+          <span
+            id="artThinkingBadge"
+            class="ml-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-white/[0.07] text-[10px] font-semibold text-slate-400"
+          >
+            +4
+            <svg viewBox="0 0 24 24" class="w-2.5 h-2.5" fill="currentColor">
+              <path d="M13 2L4.5 13.2a.8.8 0 0 0 .64 1.28H11l-1 7.52 9.5-11.2a.8.8 0 0 0-.62-1.32H13V2z" />
+            </svg>
+          </span>
+        </button>
+
+        <span class="inline-flex items-center gap-1 text-[11px] text-slate-400 shrink-0">
+          <span>Стоимость:</span>
+          <strong id="costLabel" class="text-sky-300 font-semibold">0.1</strong>
+          <span id="costUnit">кредитов</span>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-sky-400" fill="currentColor">
+            <path d="M13 2L4.5 13.2a.8.8 0 0 0 .64 1.28H11l-1 7.52 9.5-11.2a.8.8 0 0 0-.62-1.32H13V2z" />
+          </svg>
+        </span>
+      </div>
+
+      <!-- Studio Settings Panel (Art Tab Only: Format & Quality) -->
+      <div id="artStudioPanel" class="hidden mb-2.5 rounded-2xl bg-slate-900/75 border border-white/[0.08] overflow-hidden">
+        <button
+          id="studioToggleBtn"
+          type="button"
+          class="w-full flex items-center justify-between px-3 py-2 text-[11px] font-semibold text-slate-300 hover:bg-white/[0.04] transition"
+        >
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+              <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+              <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" />
+            </svg>
+            <span>Студия</span>
+            <span id="studioSummary" class="font-normal text-slate-400">· 1:1 · Ultra</span>
+          </span>
+          <svg id="studioChevron" class="w-3.5 h-3.5 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        <div id="studioBody" class="hidden px-3 pb-3 pt-2 border-t border-white/[0.06] text-[11px]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Формат</div>
+              <div class="flex flex-wrap gap-1.5" id="ratioChips">
+                <button type="button" data-studio-ratio="1:1" class="studio-chip studio-chip-active px-2.5 py-1.5 rounded-lg font-medium">1:1</button>
+                <button type="button" data-studio-ratio="16:9" class="studio-chip px-2.5 py-1.5 rounded-lg font-medium">16:9</button>
+                <button type="button" data-studio-ratio="9:16" class="studio-chip px-2.5 py-1.5 rounded-lg font-medium">9:16</button>
+                <button type="button" data-studio-ratio="4:3" class="studio-chip px-2.5 py-1.5 rounded-lg font-medium">4:3</button>
+                <button type="button" data-studio-ratio="3:4" class="studio-chip px-2.5 py-1.5 rounded-lg font-medium">3:4</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Качество</div>
+              <div class="flex flex-wrap gap-1.5" id="qualityChips">
+                <button type="button" data-studio-quality="Стандарт" class="studio-chip px-2.5 py-1.5 rounded-lg font-medium">Стандарт · 5</button>
+                <button type="button" data-studio-quality="Ultra" class="studio-chip studio-chip-active px-2.5 py-1.5 rounded-lg font-medium">Ultra · 8</button>
+                <button type="button" data-studio-quality="Masterpiece" class="studio-chip px-2.5 py-1.5 rounded-lg font-medium">Masterpiece · 11</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="messageForm" class="flex items-end gap-2">
+        <!-- Attach Photo Button -->
+        <label
+          id="attachPhotoLabel"
+          class="cursor-pointer p-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-300 hover:text-white transition shrink-0"
+          title="Прикрепить фото"
+        >
+          <input id="photoInput" type="file" accept="image/*" class="hidden" />
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" />
+          </svg>
+        </label>
+
+        <!-- Textarea -->
+        <div class="flex-1">
+          <textarea
+            id="userInput"
+            rows="1"
+            placeholder="Напишите сообщение..."
+            class="w-full resize-none rounded-2xl bg-slate-900/90 border border-white/10 focus:border-sky-400/50 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500 max-h-32 transition"
+          ></textarea>
+        </div>
+
+        <!-- Send Button -->
+        <button
+          id="sendBtn"
+          type="submit"
+          class="p-3 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/20 disabled:opacity-45 disabled:cursor-not-allowed transition shrink-0"
+          title="Отправить"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13" />
+            <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+        </button>
+      </form>
+    </footer>
+
+    <!-- Bottom Tab Navigation (3 tabs: Чат, Арт, Тариф) -->
+    <nav class="grid grid-cols-3 gap-1 px-2 py-2 bg-slate-950/90 border-t border-white/[0.07] shrink-0">
+      <button
+        type="button"
+        data-tab="chat"
+        class="tab-btn tab-btn-active flex flex-col items-center justify-center gap-1 py-2 rounded-2xl text-[11px] font-medium"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Чат</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="image"
+        class="tab-btn flex flex-col items-center justify-center gap-1 py-2 rounded-2xl text-[11px] font-medium"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="9" cy="9" r="2" />
+          <path d="M21 15l-5-5L5 21" />
+        </svg>
+        <span>Арт</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="shop"
+        class="tab-btn flex flex-col items-center justify-center gap-1 py-2 rounded-2xl text-[11px] font-medium"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+        <span>Профиль</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div
+      id="toastBox"
+      class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-medium shadow-2xl border transition"
+    ></div>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div
+      id="imageLightbox"
+      class="hidden fixed inset-0 z-[70] bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
+    >
+      <div class="w-full max-w-3xl flex items-center justify-between gap-3 mb-3">
+        <span class="text-xs sm:text-sm font-medium text-slate-300 truncate">Просмотр изображения</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="lightboxDownloadBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-sky-200 text-xs font-semibold transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Скачать</span>
+          </button>
+          <button
+            id="lightboxCloseBtn"
+            type="button"
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
+            title="Закрыть"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 w-full max-w-4xl flex items-center justify-center min-h-0">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Полный размер"
+          class="max-w-full max-h-[80vh] rounded-2xl object-contain border border-white/10 shadow-2xl"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // РАЗДЕЛЬНАЯ КОНФИГУРАЦИЯ ИИ-ПРОВАЙДЕРОВ
+    // =========================================================================
+    const apiKey = ""; // Оставьте пустым в среде Canvas или укажите ваш ключ ниже
+    const AI_CONFIG = {
+      geminiApiKey: apiKey,
+      chatModel: "gemini-3-flash-preview",
+      solveModel: "gemini-3-flash-preview",
+      artThinkingModel: "gemini-3-flash-preview",
+      imageModel: "gemini-3.1-flash-image",
+    };
+
+    const STORAGE_KEY = "rz_ai_state_v1";
+
+    // =========================================================================
+    // Пресеты качества и стоимости артов (5–15 кредитов)
+    // =========================================================================
+    const ART_QUALITY_COSTS = {
+      "Стандарт": { base: 5, thinking: 8 },
+      "Ultra": { base: 8, thinking: 12 },
+      "Masterpiece": { base: 11, thinking: 15 },
+    };
+
+    const STUDIO_PRESETS = {
+      quality: {
+        "Стандарт": "clean detailed image, sharp focus, balanced composition, natural colors",
+        "Ultra": "ultra detailed, 8k resolution, sharp focus, intricate micro-details, high dynamic range, professional finish",
+        "Masterpiece": "museum-grade masterpiece, award-winning composition, extraordinary craftsmanship, hyper-detailed textures, balanced contrast",
+      },
+    };
+
+    // =========================================================================
+    // Векторные SVG-иконки (без эмодзи)
+    // =========================================================================
+    const ICONS = {
+      bolt: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="currentColor"><path d="M13 2L4.5 13.2a.8.8 0 0 0 .64 1.28H11l-1 7.52 9.5-11.2a.8.8 0 0 0-.62-1.32H13V2z"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="currentColor"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>`,
+      user: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`,
+      download: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+      refresh: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`,
+      check: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      alert: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+      brain: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6c0 1.8.8 3.4 2 4.5V16a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.5c1.2-1.1 2-2.7 2-4.5a6 6 0 0 0-6-6z"/><path d="M10 21h4"/></svg>`,
+      spark: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>`,
+      crown: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/></svg>`,
+      flame: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-1 6-1 8a3 3 0 0 0 6 0c0-2-1-3-1-5 3 2 5 6 5 9a9 9 0 0 1-18 0c0-5 4-9 9-12z"/></svg>`,
+      gift: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`,
+      trash: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`,
+      sendTg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+      logoLarge: `
+        <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-[0_0_24px_rgba(99,102,241,0.45)]">
+          <defs>
+            <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.85" />
+              <stop offset="50%" stop-color="#818cf8" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#c084fc" stop-opacity="0.85" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="18 10" class="orbit-ring" />
+          <rect x="20" y="20" width="80" height="80" rx="26" fill="url(#heroGrad)" />
+          <rect x="22" y="22" width="76" height="76" rx="24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+          <path d="M36 74V46h12.2c4.8 0 7.6 2.5 7.6 6.8 0 3.4-1.7 5.7-4.7 6.5l5.6 14.7h-6l-4.9-13.7h-4.4V74H36zm5.4-18.3h6.2c2.1 0 3.2-1.1 3.2-2.9s-1.1-2.9-3.2-2.9h-6.2v5.8z" fill="#ffffff"/>
+          <path d="M62 74v-4l12.4-18.8H62.6V46h18.6v4L68.8 68.8h12.8V74H62z" fill="#ffffff"/>
+          <path d="M84 30l1.6 4.8 4.8 1.6-4.8 1.6L84 42.8 82.4 38l-4.8-1.6 4.8-1.6L84 30z" fill="#ffffff"/>
+        </svg>
+      `,
+    };
+
+    // =========================================================================
+    // Состояние приложения
+    // =========================================================================
+    const state = {
+      balance: 50,
+      tariffTotal: 50, // Общий пул кредитов текущего тарифа
+      tab: "chat", // "chat" | "image" | "shop"
+      deepMode: false, // Глубокий режим в чате (Gemini)
+      artThinkingMode: false, // Режим размышления в Арт (Gemini Pro)
+      studioOpen: false,
+      studio: {
+        ratio: "1:1",
+        quality: "Ultra",
+      },
+      userId: Math.floor(100000000 + Math.random() * 899999999),
+      totalUsed: 0,
+      isBusy: false,
+      attachedImage: null,
+      activeChatId: null,
+      savedChats: [], // [{ id, title, updatedAt, messages }]
+      history: {
+        chat: [],
+        image: [],
+      },
+    };
+
+    // =========================================================================
+    // Сохранение и загрузка из localStorage
+    // =========================================================================
+    function saveState() {
+      try {
+        // Сохраняем текущую переписку в активной сессии, если есть сообщения
+        if (state.history.chat.length > 0) {
+          syncActiveChatSession();
+        }
+        const data = {
+          balance: state.balance,
+          tariffTotal: state.tariffTotal,
+          totalUsed: state.totalUsed,
+          userId: state.userId,
+          activeChatId: state.activeChatId,
+          savedChats: state.savedChats.slice(0, 30),
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {
+        // Игнорируем переполнение localStorage
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.balance === "number") state.balance = data.balance;
+        if (typeof data.tariffTotal === "number" && data.tariffTotal > 0) {
+          state.tariffTotal = data.tariffTotal;
+        } else {
+          state.tariffTotal = Math.max(50, state.balance);
+        }
+        if (typeof data.totalUsed === "number") state.totalUsed = data.totalUsed;
+        if (data.userId) state.userId = data.userId;
+        if (Array.isArray(data.savedChats)) state.savedChats = data.savedChats;
+        if (data.activeChatId) {
+          const found = state.savedChats.find((c) => c.id === data.activeChatId);
+          if (found && Array.isArray(found.messages)) {
+            state.activeChatId = found.id;
+            state.history.chat = found.messages;
+          }
+        }
+      } catch (_) {
+        // Если данные повреждены, стартуем с чистым состоянием
+      }
+    }
+
+    function syncActiveChatSession() {
+      if (state.history.chat.length === 0) return;
+      const firstUser = state.history.chat.find((m) => m.role === "user" && m.text);
+      const rawTitle = firstUser ? firstUser.text.trim() : "Новый диалог";
+      const title = rawTitle.length > 36 ? rawTitle.slice(0, 36) + "…" : rawTitle;
+      const updatedAt = new Date().toLocaleDateString("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+      }) + " " + nowTime();
+
+      if (!state.activeChatId) {
+        state.activeChatId = "chat_" + Date.now();
+      }
+      const existingIdx = state.savedChats.findIndex((c) => c.id === state.activeChatId);
+      const session = {
+        id: state.activeChatId,
+        title,
+        updatedAt,
+        messages: state.history.chat.map((m) => ({
+          role: m.role,
+          text: m.text || "",
+          html: m.html || "",
+          isDeep: Boolean(m.isDeep),
+          time: m.time || nowTime(),
+        })),
+      };
+      if (existingIdx >= 0) {
+        state.savedChats.splice(existingIdx, 1);
+      }
+      state.savedChats.unshift(session);
+    }
+
+    // =========================================================================
+    // DOM элементы
+    // =========================================================================
+    const chatArea = document.getElementById("chatArea");
+    const balanceCount = document.getElementById("balanceCount");
+    const balanceBtn = document.getElementById("balanceBtn");
+    const logoHomeBtn = document.getElementById("logoHomeBtn");
+    const historyOpenBtn = document.getElementById("historyOpenBtn");
+    const historyCloseBtn = document.getElementById("historyCloseBtn");
+    const historyDrawer = document.getElementById("historyDrawer");
+    const historyBackdrop = document.getElementById("historyBackdrop");
+    const historyList = document.getElementById("historyList");
+    const newChatBtn = document.getElementById("newChatBtn");
+    const headerSubtitle = document.getElementById("headerSubtitle");
+    const statusDot = document.getElementById("statusDot");
+    const composerBar = document.getElementById("composerBar");
+    const modeControlsRow = document.getElementById("modeControlsRow");
+    const deepModeBtn = document.getElementById("deepModeBtn");
+    const deepBadge = document.getElementById("deepBadge");
+    const artThinkingBtn = document.getElementById("artThinkingBtn");
+    const artThinkingBadge = document.getElementById("artThinkingBadge");
+    const artStudioPanel = document.getElementById("artStudioPanel");
+    const studioToggleBtn = document.getElementById("studioToggleBtn");
+    const studioBody = document.getElementById("studioBody");
+    const studioChevron = document.getElementById("studioChevron");
+    const studioSummary = document.getElementById("studioSummary");
+    const costLabel = document.getElementById("costLabel");
+    const messageForm = document.getElementById("messageForm");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const attachPhotoLabel = document.getElementById("attachPhotoLabel");
+    const photoInput = document.getElementById("photoInput");
+    const imagePreviewBar = document.getElementById("imagePreviewBar");
+    const imagePreviewThumb = document.getElementById("imagePreviewThumb");
+    const imagePreviewName = document.getElementById("imagePreviewName");
+    const removeImageBtn = document.getElementById("removeImageBtn");
+    const toastBox = document.getElementById("toastBox");
+    const imageLightbox = document.getElementById("imageLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxDownloadBtn = document.getElementById("lightboxDownloadBtn");
+    const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+    const tabBtns = document.querySelectorAll("[data-tab]");
+    let currentLightboxUrl = "";
+    let toastTimer = null;
+
+    // =========================================================================
+    // Уведомления (Toast)
+    // =========================================================================
+    function showToast(message, isError = false) {
+      if (!toastBox) return;
+      clearTimeout(toastTimer);
+      toastBox.className = `fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-2xl border backdrop-blur-md transition max-w-[90vw] ${
+        isError
+          ? "bg-rose-950/90 border-rose-400/40 text-rose-100"
+          : "bg-slate-900/95 border-sky-400/35 text-sky-100"
+      }`;
+      toastBox.innerHTML = `${isError ? ICONS.alert : ICONS.check}<span>${escapeHtml(message)}</span>`;
+      toastBox.classList.remove("hidden");
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add("hidden");
+      }, 2800);
+    }
+
+    function openLightbox(url) {
+      if (!url) return;
+      currentLightboxUrl = url;
+      lightboxImg.src = url;
+      imageLightbox.classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      imageLightbox.classList.add("hidden");
+      lightboxImg.src = "";
+      currentLightboxUrl = "";
+    }
+
+    // =========================================================================
+    // Панель истории чатов
+    // =========================================================================
+    function openHistoryDrawer() {
+      renderHistoryList();
+      historyBackdrop.classList.remove("hidden");
+      historyDrawer.classList.remove("-translate-x-full");
+    }
+
+    function closeHistoryDrawer() {
+      historyBackdrop.classList.add("hidden");
+      historyDrawer.classList.add("-translate-x-full");
+    }
+
+    function renderHistoryList() {
+      if (state.savedChats.length === 0) {
+        historyList.innerHTML = `
+          <div class="text-center py-8 px-3 text-xs text-slate-500">
+            Сохранённых чатов пока нет. Начните диалог, и он автоматически появится здесь.
+          </div>
+        `;
+        return;
+      }
+
+      historyList.innerHTML = "";
+      state.savedChats.forEach((chat) => {
+        const isActive = chat.id === state.activeChatId;
+        const row = document.createElement("div");
+        row.className = `group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition cursor-pointer ${
+          isActive
+            ? "bg-sky-500/15 border-sky-400/35 text-white"
+            : "bg-white/[0.03] hover:bg-white/[0.07] border-white/[0.06] text-slate-300"
+        }`;
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-medium truncate">${escapeHtml(chat.title)}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(chat.updatedAt || "")} · ${chat.messages.length} сообщ.</div>
+          </div>
+          <button
+            type="button"
+            data-delete-chat="${chat.id}"
+            class="p-1.5 rounded-lg text-slate-500 hover:text-rose-300 hover:bg-rose-500/15 transition shrink-0"
+            title="Удалить чат"
+          >
+            ${ICONS.trash}
+          </button>
+        `;
+        row.addEventListener("click", (e) => {
+          if (e.target.closest("[data-delete-chat]")) return;
+          state.activeChatId = chat.id;
+          state.history.chat = [...chat.messages];
+          saveState();
+          closeHistoryDrawer();
+          switchTab("chat");
+        });
+        row.querySelector("[data-delete-chat]").addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.savedChats = state.savedChats.filter((c) => c.id !== chat.id);
+          if (state.activeChatId === chat.id) {
+            state.activeChatId = null;
+            state.history.chat = [];
+            if (state.tab === "chat") renderTabMessages("chat");
+          }
+          saveState();
+          renderHistoryList();
+          showToast("Чат удалён");
+        });
+        historyList.appendChild(row);
+      });
+    }
+
+    function startNewChat() {
+      if (state.history.chat.length > 0) {
+        syncActiveChatSession();
+      }
+      state.activeChatId = null;
+      state.history.chat = [];
+      saveState();
+      closeHistoryDrawer();
+      switchTab("chat");
+      showToast("Новый чат создан");
+    }
+
+    function updateBalanceUI() {
+      state.balance = Number(Math.max(0, state.balance).toFixed(1));
+      balanceCount.textContent = formatCredits(state.balance);
+    }
+
+    function formatCredits(val) {
+      const clean = Number(Math.max(0, Number(val) || 0).toFixed(1));
+      return clean.toLocaleString("ru-RU", {
+        minimumFractionDigits: clean % 1 === 0 ? 0 : 1,
+        maximumFractionDigits: 1,
+      });
+    }
+
+    function currentCost(messageText = "") {
+      if (state.tab === "image") {
+        const tier = ART_QUALITY_COSTS[state.studio.quality] || ART_QUALITY_COSTS["Ultra"];
+        return state.artThinkingMode ? tier.thinking : tier.base;
+      }
+      if (state.tab === "chat" && state.deepMode) {
+        const hasPhoto = Boolean(state.attachedImage);
+        const isLong = (messageText || userInput.value || "").trim().length > 220;
+        return hasPhoto || isLong ? 2 : 1.5;
+      }
+      return 0.1;
+    }
+
+    function updateModeUI() {
+      // Чат: глубокий режим (Gemini)
+      const deepCostPreview = currentCost();
+      deepBadge.innerHTML = `${state.deepMode ? deepCostPreview : 1.5}<svg viewBox="0 0 24 24" class="w-2.5 h-2.5" fill="currentColor"><path d="M13 2L4.5 13.2a.8.8 0 0 0 .64 1.28H11l-1 7.52 9.5-11.2a.8.8 0 0 0-.62-1.32H13V2z" /></svg>`;
+
+      if (state.deepMode) {
+        deepModeBtn.classList.add("mode-toggle-active");
+        deepBadge.className =
+          "ml-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-indigo-400/25 text-[10px] font-semibold text-indigo-100";
+      } else {
+        deepModeBtn.classList.remove("mode-toggle-active");
+        deepBadge.className =
+          "ml-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-white/[0.07] text-[10px] font-semibold text-slate-400";
+      }
+
+      // Арт: режим размышления (Gemini Pro)
+      const tier = ART_QUALITY_COSTS[state.studio.quality] || ART_QUALITY_COSTS["Ultra"];
+      const thinkingDelta = tier.thinking - tier.base;
+      artThinkingBadge.innerHTML = `+${thinkingDelta}<svg viewBox="0 0 24 24" class="w-2.5 h-2.5" fill="currentColor"><path d="M13 2L4.5 13.2a.8.8 0 0 0 .64 1.28H11l-1 7.52 9.5-11.2a.8.8 0 0 0-.62-1.32H13V2z" /></svg>`;
+
+      if (state.artThinkingMode) {
+        artThinkingBtn.classList.add("grok-toggle-active");
+        artThinkingBadge.className =
+          "ml-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-purple-400/25 text-[10px] font-semibold text-purple-100";
+      } else {
+        artThinkingBtn.classList.remove("grok-toggle-active");
+        artThinkingBadge.className =
+          "ml-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-white/[0.07] text-[10px] font-semibold text-slate-400";
+      }
+
+      // Обновление индикатора в шапке
+      if (state.tab === "chat") {
+        headerSubtitle.textContent = state.deepMode
+          ? "Чат · Gemini (Глубокий)"
+          : "Чат · Gemini";
+        statusDot.className = state.deepMode
+          ? "w-1.5 h-1.5 rounded-full bg-indigo-400"
+          : "w-1.5 h-1.5 rounded-full bg-emerald-400";
+      } else if (state.tab === "image") {
+        headerSubtitle.textContent = state.artThinkingMode
+          ? "Арт · Gemini Pro → Gemini Image"
+          : "Арт · Gemini Image";
+        statusDot.className = state.artThinkingMode
+          ? "w-1.5 h-1.5 rounded-full bg-purple-400"
+          : "w-1.5 h-1.5 rounded-full bg-sky-400";
+      } else {
+        headerSubtitle.textContent = "Профиль";
+        statusDot.className = "w-1.5 h-1.5 rounded-full bg-amber-400";
+      }
+
+      costLabel.textContent = formatCredits(currentCost());
+      studioSummary.textContent = `· ${state.studio.ratio} · ${state.studio.quality}`;
+    }
+
+    function scrollToBottom() {
+      chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatBasicMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, "<strong class='text-white font-semibold'>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`([^`]+)`/g, "<code class='px-1.5 py-0.5 rounded bg-black/35 text-sky-300 text-xs'>$1</code>")
+        .replace(/\n/g, "<br>");
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      } catch (_) {}
+    }
+
+    function downloadImage(dataUrl, filename = "rz-ai-image.png") {
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast("Изображение сохранено");
+    }
+
+    function createFallbackCanvasImage(promptText) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 768;
+      canvas.height = 768;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 768, 768);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.5, "#1e1b4b");
+      grad.addColorStop(1, "#0c4a6e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 768, 768);
+
+      const g1 = ctx.createRadialGradient(220, 220, 20, 220, 220, 280);
+      g1.addColorStop(0, "rgba(56, 189, 248, 0.45)");
+      g1.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, 768, 768);
+
+      const g2 = ctx.createRadialGradient(540, 540, 20, 540, 540, 280);
+      g2.addColorStop(0, "rgba(168, 85, 247, 0.45)");
+      g2.addColorStop(1, "rgba(168, 85, 247, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, 768, 768);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(48, 48, 672, 672);
+
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "700 40px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("RZ Ai", 384, 320);
+
+      ctx.fillStyle = "rgba(148,163,184,0.85)";
+      ctx.font = "500 18px Inter, sans-serif";
+      ctx.fillText("Fallback-превью изображения", 384, 358);
+
+      ctx.fillStyle = "rgba(226,232,240,0.92)";
+      ctx.font = "500 20px Inter, sans-serif";
+      const words = promptText.split(" ");
+      let line = "";
+      let y = 415;
+      for (const word of words) {
+        const testLine = line + word + " ";
+        if (ctx.measureText(testLine).width > 560 && line) {
+          ctx.fillText(line.trim(), 384, y);
+          line = word + " ";
+          y += 30;
+          if (y > 570) break;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) ctx.fillText(line.trim(), 384, y);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    async function fetchWithRetry(url, options, maxRetries = 2) {
+      let delay = 900;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok) return response;
+          if (response.status === 429 || response.status >= 500) {
+            if (attempt === maxRetries) return response;
+            await new Promise((r) => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          return response;
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // =========================================================================
+    // Рендер сообщений и вкладок
+    // =========================================================================
+    function createMessageElement(msg) {
+      const wrapper = document.createElement("div");
+      if (msg.role === "user") {
+        wrapper.className = "flex flex-col items-end animate-msg";
+        wrapper.innerHTML = `
+          <div class="tg-bubble-user rounded-2xl rounded-tr-md px-4 py-3 max-w-[90%] sm:max-w-[80%] text-sm text-white leading-relaxed shadow-md">
+            ${
+              msg.imageUrl
+                ? `<img src="${msg.imageUrl}" alt="Фото" class="rounded-xl mb-2 max-h-56 w-auto object-contain border border-white/15" />`
+                : ""
+            }
+            ${msg.text ? `<div>${formatBasicMarkdown(msg.text)}</div>` : ""}
+            <div class="mt-1.5 text-[10px] text-indigo-200/75 text-right">${msg.time}</div>
+          </div>
+        `;
+      } else {
+        const bubbleClass = msg.isGrok
+          ? "tg-bubble-bot-grok"
+          : msg.isDeep
+          ? "tg-bubble-bot-deep"
+          : "tg-bubble-bot";
+        wrapper.className = "flex flex-col items-start animate-msg";
+        wrapper.innerHTML = `
+          <div class="${bubbleClass} rounded-2xl rounded-tl-md px-4 py-3 max-w-[94%] sm:max-w-[88%] text-sm text-slate-100 leading-relaxed shadow-md">
+            ${
+              msg.isDeep
+                ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 mb-2 rounded-full bg-indigo-500/20 border border-indigo-400/25 text-[10px] font-semibold text-indigo-200">${ICONS.brain}<span>Глубокий анализ · Gemini</span></div>`
+                : ""
+            }
+            ${
+              msg.isThinking
+                ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 mb-2 rounded-full bg-purple-500/20 border border-purple-400/30 text-[10px] font-semibold text-purple-200">${ICONS.spark}<span>Размышления · Gemini Pro</span></div>`
+                : ""
+            }
+            ${msg.html || ""}
+            <div class="mt-2 pt-1.5 border-t border-white/[0.06] flex items-end justify-between gap-3">
+              ${
+                msg.isLoading
+                  ? `<span></span>`
+                  : `<span class="text-[10px] text-slate-500/90 leading-tight">RZ Ai это ии и он может допускать ошибки .</span>`
+              }
+              <div class="text-[10px] text-slate-500 shrink-0">${msg.time}</div>
+            </div>
+          </div>
+        `;
+        if (msg.downloadUrl) {
+          const dlBtn = wrapper.querySelector("[data-download-url]");
+          if (dlBtn) {
+            dlBtn.addEventListener("click", () => {
+              downloadImage(msg.downloadUrl, `rz-ai-${Date.now()}.png`);
+            });
+          }
+          const previewImg = wrapper.querySelector("[data-lightbox-url]");
+          if (previewImg) {
+            previewImg.addEventListener("click", () => {
+              openLightbox(msg.downloadUrl);
+            });
+          }
+        }
+        if (msg.regenPrompt) {
+          const regenBtn = wrapper.querySelector("[data-regen-prompt]");
+          if (regenBtn) {
+            regenBtn.addEventListener("click", () => {
+              if (state.isBusy) return;
+              executeImageGeneration(msg.regenPrompt, true);
+            });
+          }
+        }
+      }
+      return wrapper;
+    }
+
+    function renderEmptyState(tab) {
+      const titles = {
+        chat: "Новый диалог",
+        image: "Генерация изображений",
+      };
+      const subtitles = {
+        chat: "Работает через Gemini API. Поддерживает фото, глубокий режим и историю чатов.",
+        image: "Картинка создаётся в Gemini Image. Включите «Размышления · Gemini Pro» для глубокой проработки промпта.",
+      };
+      chatArea.innerHTML = `
+        <div class="flex flex-col items-center justify-center min-h-full py-6 text-center animate-msg">
+          <div class="mb-4">${ICONS.logoLarge}</div>
+          <h2 class="text-lg font-bold text-white tracking-tight">${titles[tab]}</h2>
+          <p class="text-xs text-slate-400 mt-1.5 max-w-xs">${subtitles[tab]}</p>
+        </div>
+      `;
+    }
+
+    function renderTabMessages(tab) {
+      const list = state.history[tab];
+      if (!list || list.length === 0) {
+        renderEmptyState(tab);
+        return;
+      }
+      chatArea.innerHTML = "";
+      for (const msg of list) {
+        chatArea.appendChild(createMessageElement(msg));
+      }
+      scrollToBottom();
+    }
+
+    function renderShop() {
+      const totalPool = Math.max(state.tariffTotal, state.balance, 1);
+      const spent = Number(Math.max(0, totalPool - state.balance).toFixed(1));
+      const spentPercent = Math.min(100, Math.round((spent / totalPool) * 100));
+      const barColor =
+        spentPercent >= 85
+          ? "from-rose-500 to-orange-500"
+          : spentPercent >= 50
+          ? "from-amber-400 to-orange-400"
+          : "from-sky-400 to-indigo-500";
+
+      chatArea.innerHTML = `
+        <div class="space-y-4 py-1 animate-msg">
+          <!-- Profile Card with Tariff Usage Percentage -->
+          <div class="tg-bubble-bot rounded-3xl p-4 sm:p-5 text-sm">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 shrink-0">
+                  ${ICONS.user}
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-base font-bold text-white truncate">Профиль</h2>
+                  <p class="text-xs text-slate-400 font-mono">ID: ${state.userId}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-slate-950/70 border border-sky-400/25 text-sky-300 font-bold text-base shrink-0 shadow-[0_0_20px_-8px_rgba(56,189,248,0.5)]">
+                ${ICONS.bolt}
+                <span>${formatCredits(state.balance)}</span>
+              </div>
+            </div>
+
+            <!-- Tariff Usage Progress Bar -->
+            <div class="mt-4 pt-3.5 border-t border-white/[0.06] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Потрачено от тарифа</span>
+                <span class="font-bold text-white">${spentPercent}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-950/90 border border-white/[0.07] overflow-hidden">
+                <div
+                  class="h-full rounded-full bg-gradient-to-r ${barColor} transition-all duration-500"
+                  style="width: ${spentPercent}%"
+                ></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>Потрачено: <strong class="text-slate-200">${formatCredits(spent)}</strong> из ${formatCredits(totalPool)} кредитов</span>
+                <span>Запросов: <strong class="text-white">${state.totalUsed}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support Author Card -->
+          <div class="tg-bubble-bot rounded-3xl p-4 sm:p-5 border border-pink-400/20 bg-gradient-to-br from-slate-900/90 via-indigo-950/35 to-pink-950/25">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-300 shrink-0">
+                  ${ICONS.gift}
+                </div>
+                <div class="min-w-0">
+                  <h4 class="text-sm sm:text-base font-bold text-white truncate">Поддержать автора</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Отправить подарок или написать в Telegram</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                id="supportAuthorBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500/25 to-pink-500/25 hover:from-sky-500/35 hover:to-pink-500/35 border border-sky-400/35 text-white text-xs font-semibold transition shrink-0"
+              >
+                ${ICONS.sendTg}
+                <span>@Dommyan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const supportBtn = document.getElementById("supportAuthorBtn");
+      if (supportBtn) {
+        supportBtn.addEventListener("click", () => {
+          const tgUrl = "ht" + "tps://t." + "me/Dommyan";
+          copyTextFallback("@Dommyan");
+          window.open(tgUrl, "_blank");
+          showToast("Открываем чат с @Dommyan · юзернейм скопирован");
+        });
+      }
+    }
+
+    // =========================================================================
+    // Переключение вкладок
+    // =========================================================================
+    function switchTab(tab) {
+      state.tab = tab;
+      state.attachedImage = null;
+      imagePreviewBar.classList.add("hidden");
+      photoInput.value = "";
+
+      tabBtns.forEach((btn) => {
+        btn.classList.toggle("tab-btn-active", btn.dataset.tab === tab);
+      });
+
+      if (tab === "chat") {
+        historyOpenBtn.classList.remove("hidden");
+      } else {
+        historyOpenBtn.classList.add("hidden");
+      }
+
+      if (tab === "shop") {
+        composerBar.classList.add("hidden");
+        updateModeUI();
+        renderShop();
+        return;
+      }
+
+      composerBar.classList.remove("hidden");
+      modeControlsRow.classList.remove("hidden");
+
+      if (tab === "chat") {
+        deepModeBtn.classList.remove("hidden");
+        artThinkingBtn.classList.add("hidden");
+        artStudioPanel.classList.add("hidden");
+        attachPhotoLabel.classList.remove("hidden");
+        attachPhotoLabel.title = "Прикрепить фото";
+        userInput.placeholder = "Напишите сообщение...";
+      } else if (tab === "image") {
+        deepModeBtn.classList.add("hidden");
+        artThinkingBtn.classList.remove("hidden");
+        artStudioPanel.classList.remove("hidden");
+        attachPhotoLabel.classList.remove("hidden");
+        attachPhotoLabel.title = "Добавить референс-фото";
+        userInput.placeholder = "Опишите изображение или прикрепите референс...";
+      }
+
+      updateModeUI();
+      renderTabMessages(tab);
+    }
+
+    // =========================================================================
+    // 1) Вызов Gemini API для чата
+    // =========================================================================
+    async function callGeminiChat(parts, systemPrompt = "") {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${AI_CONFIG.chatModel}:generateContent?key=${AI_CONFIG.geminiApiKey}`;
+      const payload = {
+        contents: [{ role: "user", parts }],
+      };
+      if (systemPrompt) {
+        payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+      }
+      const response = await fetchWithRetry(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) {
+        throw new Error(result?.error?.message || "Не удалось получить ответ от Gemini.");
+      }
+      return text;
+    }
+
+    // =========================================================================
+    // 2) Режим размышлений для промпта (Gemini Pro / Flash)
+    // =========================================================================
+    async function callGeminiPromptThinking(basePrompt, isVariation = false) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${AI_CONFIG.artThinkingModel}:generateContent?key=${AI_CONFIG.geminiApiKey}`;
+      const systemPrompt =
+        "You are an expert art director and prompt engineer. Return ONLY a valid JSON object with keys: scene (Russian description), lighting (Russian description), composition (Russian description), enhancedPrompt (detailed English image generation prompt).";
+      const userPrompt = `Idea: "${basePrompt}". Aspect ratio: ${state.studio.ratio}. Quality preset: ${state.studio.quality}. ${
+        isVariation ? "Create a fresh variation with a new angle and mood." : ""
+      }`;
+
+      const payload = {
+        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+        },
+      };
+
+      const response = await fetchWithRetry(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error("Empty thinking response");
+      const parsed = JSON.parse(rawText);
+      return {
+        scene: parsed.scene || `Основной объект: «${basePrompt}».`,
+        lighting: parsed.lighting || "Сбалансированный кинематографичный свет.",
+        composition: parsed.composition || `Формат ${state.studio.ratio}, качество ${state.studio.quality}.`,
+        enhancedPrompt: parsed.enhancedPrompt || boostPromptLocally(basePrompt),
+      };
+    }
+
+    function boostPromptLocally(rawPrompt) {
+      const qualityDesc =
+        STUDIO_PRESETS.quality[state.studio.quality] || STUDIO_PRESETS.quality["Ultra"];
+      return `${rawPrompt}. Aspect ratio: ${state.studio.ratio}. Quality: ${qualityDesc}. Composition: balanced framing, crisp focal subject, natural depth.`;
+    }
+
+    // =========================================================================
+    // 3) Вызов Gemini Image API для генерации изображений
+    // =========================================================================
+    async function callGeminiImage(promptText, aspectRatio = "1:1", refImage = null) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${AI_CONFIG.imageModel}:generateContent?key=${AI_CONFIG.geminiApiKey}`;
+      const parts = [{ text: promptText }];
+      if (refImage && refImage.base64) {
+        parts.push({
+          inlineData: {
+            mimeType: refImage.mimeType || "image/jpeg",
+            data: refImage.base64,
+          },
+        });
+      }
+      const payload = {
+        contents: [{ role: "user", parts }],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: {
+            aspectRatio,
+          },
+        },
+      };
+      const response = await fetchWithRetry(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      const imgPart = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+      if (!imgPart?.inlineData?.data) {
+        throw new Error(result?.error?.message || "Не удалось сгенерировать изображение.");
+      }
+      return `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
+    }
+
+    // =========================================================================
+    // Студийная генерация изображений
+    // =========================================================================
+    async function executeImageGeneration(promptText, isVariation = false, refImage = null) {
+      if (state.isBusy) return;
+      const cost = currentCost();
+      if (state.balance < cost) {
+        showToast(`Недостаточно кредитов (нужно ${cost})`, true);
+        switchTab("shop");
+        return;
+      }
+
+      const isArtThinking = state.artThinkingMode;
+      state.isBusy = true;
+      sendBtn.disabled = true;
+
+      if (state.history.image.length === 0) {
+        chatArea.innerHTML = "";
+      }
+
+      if (!isVariation) {
+        const userMsg = {
+          role: "user",
+          text: promptText,
+          imageUrl: refImage?.dataUrl || null,
+          time: nowTime(),
+        };
+        state.history.image.push(userMsg);
+        chatArea.appendChild(createMessageElement(userMsg));
+        scrollToBottom();
+      }
+
+      const loadingEl = createMessageElement({
+        role: "bot",
+        isLoading: true,
+        isGrok: isArtThinking,
+        isThinking: isArtThinking,
+        html: `<div class="flex items-center gap-2 text-slate-300">
+          <span data-loading-status>${
+            isArtThinking
+              ? "Шаг 1/2: Gemini Pro продумывает сцену, свет и композицию..."
+              : "Шаг 1/1: Gemini рендерит изображение..."
+          }</span>
+          <span class="inline-flex gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 dot-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 dot-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-violet-400 dot-3"></span>
+          </span>
+        </div>`,
+        time: nowTime(),
+      });
+      chatArea.appendChild(loadingEl);
+      scrollToBottom();
+
+      try {
+        const basePrompt = promptText || "Create an artistic stylized version based on the reference image";
+        let finalPrompt = boostPromptLocally(
+          isVariation ? `${basePrompt}, fresh variation, new angle` : basePrompt
+        );
+        if (refImage) {
+          finalPrompt = `Using the attached reference image as the primary subject, identity and composition guide: ${finalPrompt}`;
+        }
+        let thinkingBlocksHtml = "";
+
+        if (isArtThinking) {
+          let thinkingResult;
+          try {
+            thinkingResult = await callGeminiPromptThinking(basePrompt, isVariation);
+          } catch (_) {
+            thinkingResult = {
+              scene: `Основной объект: «${basePrompt}». Добавлен контекст окружения и естественная глубина.`,
+              lighting: `Сбалансированный кино-свет, мягкое боке и естественный контраст.`,
+              composition: `Формат ${state.studio.ratio}, качество «${state.studio.quality}».`,
+              enhancedPrompt: finalPrompt,
+            };
+          }
+
+          finalPrompt = refImage
+            ? `Using the attached reference image as the primary subject, identity and composition guide: ${thinkingResult.enhancedPrompt}`
+            : thinkingResult.enhancedPrompt;
+          thinkingBlocksHtml = `
+            <div class="space-y-1.5">
+              <div><strong class="text-purple-200">Сцена:</strong> ${escapeHtml(thinkingResult.scene)}</div>
+              <div><strong class="text-purple-200">Свет и оптика:</strong> ${escapeHtml(thinkingResult.lighting)}</div>
+              <div><strong class="text-purple-200">Композиция и детали:</strong> ${escapeHtml(thinkingResult.composition)}</div>
+            </div>
+          `;
+
+          const statusEl = loadingEl.querySelector("[data-loading-status]");
+          if (statusEl) {
+            statusEl.textContent = "Шаг 2/2: Gemini рендерит изображение...";
+          }
+        }
+
+        let imgUrl = "";
+        try {
+          imgUrl = await callGeminiImage(finalPrompt, state.studio.ratio, refImage);
+        } catch (imgErr) {
+          loadingEl.remove();
+          const refusalMsg = {
+            role: "bot",
+            html: `<div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
+                ${ICONS.alert}
+                <span>Не удалось нарисовать изображение</span>
+              </div>
+              <p class="text-slate-300">Я не могу нарисовать этот запрос из-за ограничений или технической ошибки. <strong class="text-emerald-300">Кредиты не списаны.</strong></p>
+            </div>`,
+            time: nowTime(),
+          };
+          state.history.image.push(refusalMsg);
+          if (state.tab === "image") {
+            chatArea.appendChild(createMessageElement(refusalMsg));
+            scrollToBottom();
+          }
+          showToast("Кредиты не списаны", true);
+          return;
+        }
+
+        if (!imgUrl || typeof imgUrl !== "string" || !imgUrl.startsWith("data:image/")) {
+          loadingEl.remove();
+          const refusalMsg = {
+            role: "bot",
+            html: `<div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
+                ${ICONS.alert}
+                <span>Не удалось нарисовать изображение</span>
+              </div>
+              <p class="text-slate-300">Я не могу нарисовать этот запрос из-за ограничений или технической ошибки. <strong class="text-emerald-300">Кредиты не списаны.</strong></p>
+            </div>`,
+            time: nowTime(),
+          };
+          state.history.image.push(refusalMsg);
+          if (state.tab === "image") {
+            chatArea.appendChild(createMessageElement(refusalMsg));
+            scrollToBottom();
+          }
+          showToast("Кредиты не списаны", true);
+          return;
+        }
+
+        state.balance = Number((state.balance - cost).toFixed(1));
+        state.totalUsed += 1;
+        updateBalanceUI();
+        saveState();
+
+        const botMsg = {
+          role: "bot",
+          isGrok: isArtThinking,
+          isThinking: isArtThinking,
+          downloadUrl: imgUrl,
+          regenPrompt: basePrompt,
+          html: `<div class="space-y-2.5">
+            <img src="${imgUrl}" data-lightbox-url="${imgUrl}" alt="Результат" title="Нажмите, чтобы открыть на весь экран" class="rounded-xl w-full max-w-sm object-cover border border-white/10 cursor-zoom-in hover:opacity-95 transition" />
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">${escapeHtml(state.studio.ratio)} · ${escapeHtml(state.studio.quality)} · ${cost} кредитов</span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-regen-prompt="1"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 text-xs font-medium transition"
+                  title="Перегенерировать"
+                >
+                  ${ICONS.refresh}
+                  <span>Перегенерировать</span>
+                </button>
+                <button
+                  type="button"
+                  data-download-url="${imgUrl}"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-sky-200 text-xs font-semibold transition"
+                >
+                  ${ICONS.download}
+                  <span>Скачать</span>
+                </button>
+              </div>
+            </div>
+            <details class="rounded-xl bg-black/30 border border-white/[0.07] text-[11px]">
+              <summary class="cursor-pointer px-3 py-2 text-slate-300 font-medium select-none hover:text-white">
+                Промпт и размышления
+              </summary>
+              <div class="px-3 pb-2.5 pt-1 space-y-2 text-slate-300 border-t border-white/[0.06]">
+                ${thinkingBlocksHtml}
+                <div>
+                  <strong class="text-sky-300">Финальный EN-промпт:</strong>
+                  <p class="mt-0.5 text-slate-400 break-words">${escapeHtml(finalPrompt)}</p>
+                </div>
+              </div>
+            </details>
+          </div>`,
+          time: nowTime(),
+        };
+
+        state.history.image.push(botMsg);
+        loadingEl.remove();
+        if (state.tab === "image") {
+          chatArea.appendChild(createMessageElement(botMsg));
+          scrollToBottom();
+        }
+      } catch (err) {
+        loadingEl.remove();
+        const errMsg = {
+          role: "bot",
+          html: `<span class="text-rose-300">Ошибка: ${escapeHtml(err.message || "Попробуйте еще раз.")}</span>`,
+          time: nowTime(),
+        };
+        if (state.tab === "image") {
+          chatArea.appendChild(createMessageElement(errMsg));
+          scrollToBottom();
+        }
+      } finally {
+        state.isBusy = false;
+        sendBtn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // Отправка сообщений
+    // =========================================================================
+    async function handleSend(e) {
+      e.preventDefault();
+      if (state.isBusy || state.tab === "shop") return;
+
+      const text = userInput.value.trim();
+      const attached = state.attachedImage;
+      if (!text && !attached) return;
+
+      if (state.tab === "image") {
+        userInput.value = "";
+        userInput.style.height = "auto";
+        state.attachedImage = null;
+        imagePreviewBar.classList.add("hidden");
+        photoInput.value = "";
+        await executeImageGeneration(text, false, attached);
+        return;
+      }
+
+      const cost = currentCost(text);
+      if (state.balance < cost) {
+        showToast(`Недостаточно кредитов (нужно ${formatCredits(cost)})`, true);
+        switchTab("shop");
+        return;
+      }
+
+      const activeTab = state.tab;
+      const isDeep = activeTab === "chat" && state.deepMode;
+
+      state.isBusy = true;
+      sendBtn.disabled = true;
+      userInput.value = "";
+      userInput.style.height = "auto";
+      state.attachedImage = null;
+      imagePreviewBar.classList.add("hidden");
+      photoInput.value = "";
+
+      if (state.history[activeTab].length === 0) {
+        chatArea.innerHTML = "";
+      }
+
+      const userMsg = {
+        role: "user",
+        text,
+        imageUrl: attached?.dataUrl || null,
+        time: nowTime(),
+      };
+      state.history[activeTab].push(userMsg);
+      chatArea.appendChild(createMessageElement(userMsg));
+      scrollToBottom();
+
+      const loadingEl = createMessageElement({
+        role: "bot",
+        isLoading: true,
+        isDeep,
+        html: `<div class="flex items-center gap-2 text-slate-300">
+          <span>${isDeep ? "Глубокий анализ в Gemini..." : "Подготовка ответа..."}</span>
+          <span class="inline-flex gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 dot-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 dot-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-violet-400 dot-3"></span>
+          </span>
+        </div>`,
+        time: nowTime(),
+      });
+      chatArea.appendChild(loadingEl);
+      scrollToBottom();
+
+      try {
+        const parts = [];
+        if (text) parts.push({ text });
+        if (attached) {
+          parts.push({
+            inlineData: {
+              mimeType: attached.mimeType,
+              data: attached.base64,
+            },
+          });
+          if (!text) parts.push({ text: "Подробно опиши и проанализируй это изображение." });
+        }
+
+        const systemPrompt = isDeep
+          ? "Ты — полезный ИИ-ассистент. Отвечай максимально глубоко, точно и структурированно на русском языке. Проверь возможные нюансы, дай пошаговый разбор, практические примеры и краткий вывод. Не представляйся названием бота."
+          : "Отвечай естественно, точно, лаконично и по делу на русском языке. Не представляйся названием бота.";
+
+        let answer = "";
+        try {
+          answer = await callGeminiChat(parts, systemPrompt);
+        } catch (_) {
+          answer = `Получил ваш запрос: «${text || "анализ фото"}». Сейчас API Gemini временно недоступен в автономном режиме, но интерфейс и история чатов работают штатно. Попробуйте ещё раз при подключении к сети.`;
+        }
+
+        state.balance = Number((state.balance - cost).toFixed(1));
+        state.totalUsed += 1;
+        updateBalanceUI();
+
+        const botMsg = {
+          role: "bot",
+          isDeep,
+          html: formatBasicMarkdown(answer),
+          time: nowTime(),
+        };
+        state.history[activeTab].push(botMsg);
+        saveState();
+
+        loadingEl.remove();
+        if (state.tab === activeTab) {
+          chatArea.appendChild(createMessageElement(botMsg));
+          scrollToBottom();
+        }
+      } catch (err) {
+        loadingEl.remove();
+        const errMsg = {
+          role: "bot",
+          html: `<span class="text-rose-300">Ошибка: ${escapeHtml(err.message || "Попробуйте еще раз.")}</span>`,
+          time: nowTime(),
+        };
+        if (state.tab === activeTab) {
+          chatArea.appendChild(createMessageElement(errMsg));
+          scrollToBottom();
+        }
+      } finally {
+        state.isBusy = false;
+        sendBtn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // События
+    // =========================================================================
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    logoHomeBtn.addEventListener("click", () => switchTab("chat"));
+    balanceBtn.addEventListener("click", () => switchTab("shop"));
+
+    historyOpenBtn.addEventListener("click", openHistoryDrawer);
+    historyCloseBtn.addEventListener("click", closeHistoryDrawer);
+    historyBackdrop.addEventListener("click", closeHistoryDrawer);
+    newChatBtn.addEventListener("click", startNewChat);
+
+    deepModeBtn.addEventListener("click", () => {
+      state.deepMode = !state.deepMode;
+      updateModeUI();
+      showToast(
+        state.deepMode
+          ? `Глубокий режим включен (${formatCredits(currentCost())} кредита · Gemini)`
+          : "Обычный режим (0.1 кредита · Gemini)"
+      );
+    });
+
+    artThinkingBtn.addEventListener("click", () => {
+      state.artThinkingMode = !state.artThinkingMode;
+      updateModeUI();
+      const total = currentCost();
+      showToast(
+        state.artThinkingMode
+          ? `Режим размышлений включен (${total} кредитов · Gemini Pro → Gemini Image)`
+          : `Прямая генерация (${total} кредитов · Gemini Image)`
+      );
+    });
+
+    studioToggleBtn.addEventListener("click", () => {
+      state.studioOpen = !state.studioOpen;
+      studioBody.classList.toggle("hidden", !state.studioOpen);
+      studioChevron.classList.toggle("rotate-180", state.studioOpen);
+    });
+
+    document.querySelectorAll("[data-studio-ratio]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.studio.ratio = btn.dataset.studioRatio;
+        document.querySelectorAll("[data-studio-ratio]").forEach((b) =>
+          b.classList.toggle("studio-chip-active", b === btn)
+        );
+        updateModeUI();
+      });
+    });
+
+    document.querySelectorAll("[data-studio-quality]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.studio.quality = btn.dataset.studioQuality;
+        document.querySelectorAll("[data-studio-quality]").forEach((b) =>
+          b.classList.toggle("studio-chip-active", b === btn)
+        );
+        updateModeUI();
+      });
+    });
+
+    messageForm.addEventListener("submit", handleSend);
+
+    userInput.addEventListener("input", () => {
+      userInput.style.height = "auto";
+      userInput.style.height = Math.min(userInput.scrollHeight, 128) + "px";
+      if (state.tab === "chat" && state.deepMode) {
+        updateModeUI();
+      }
+    });
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        state.attachedImage = {
+          base64: dataUrl.split(",")[1],
+          mimeType: file.type || "image/jpeg",
+          name: file.name,
+          dataUrl,
+        };
+        imagePreviewThumb.src = dataUrl;
+        imagePreviewName.textContent = file.name;
+        imagePreviewBar.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removeImageBtn.addEventListener("click", () => {
+      state.attachedImage = null;
+      photoInput.value = "";
+      imagePreviewBar.classList.add("hidden");
+    });
+
+    lightboxCloseBtn.addEventListener("click", closeLightbox);
+    lightboxDownloadBtn.addEventListener("click", () => {
+      if (currentLightboxUrl) {
+        downloadImage(currentLightboxUrl, `rz-ai-${Date.now()}.png`);
+      }
+    });
+    imageLightbox.addEventListener("click", (e) => {
+      if (e.target === imageLightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!imageLightbox.classList.contains("hidden")) closeLightbox();
+        if (!historyDrawer.classList.contains("-translate-x-full")) closeHistoryDrawer();
+      }
+    });
+
+    // Инициализация
+    loadState();
+    updateBalanceUI();
+    switchTab("chat");
+  </script>
+</body>
+</html>
